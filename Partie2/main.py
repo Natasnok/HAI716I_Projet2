@@ -4,7 +4,9 @@ import random
 from GestionnaireDeJeu import *
 from GestionnaireDePartie import *
 
-from strategies.a import *
+from utils import *
+from strategies.PlusForteRécompenseCumulée import *
+from strategies.MajoritéSimple import *
 
 matricePoint = [
     [1,0],
@@ -22,21 +24,24 @@ def main(argv):
     nbTourMax = 100
     log = False
     nbJoueurs = 100
+    regleId = 0
 
     if len(argv) > 1:
         log = argv[1] == "True"
     if len(argv) > 2:
         matrice = int(argv[2])
     if len(argv) > 3:
-        nbTourMax = int(argv[3])
+        regleId = int(argv[3])
     if len(argv) > 4:
-        nbJoueurs = int(argv[4])
+        nbTourMax = int(argv[4])
     if len(argv) > 5:
-        seed = int(argv[5])
+        nbJoueurs = int(argv[5])
+    if len(argv) > 6:
+        seed = int(argv[6])
 
     if seed == None:
         seed = random.randint(100000, 999999)
-    print(f"Seed de la partie : {seed}")
+    print("Seed actuelle :", seed)
     rng = random.Random(seed)
 
     match matrice:
@@ -49,11 +54,31 @@ def main(argv):
         case _:
             print("Matrice score introuvable")
 
-    joueurs = []
-    for i in range(nbJoueurs):
-        joueurs.append(A(rng))
+    match regleId:
+        case 0:
+            regle = "PlusForteRécompenseCumulée"
+            print("Règle choisie : PlusForteRécompenseCumulée")
+        case 1:
+            regle = "MajoritéSimple"
+            print("Règle choisie : MajoritéSimple")
+        case _:
+            print("Règle introuvable")
+
+    ####################################################################
+    ########################        MAIN        ########################
+    ####################################################################
     
-    jeu = GestionnaireDeJeu(joueurs, nbTourMax, rng, matriceChosen, log) 
-    jeu.start()
+    # creerJoueurs(nbJoueurs, rng)
+    # jeu = GestionnaireDeJeu(joueurs, nbTourMax, rng, matriceChosen, log) 
+    # res, nbTour =jeu.start()
+
+    # print("Partie terminée après", nbTour, "tours")
+    # if res == "Converge":
+    #     print("La partie n'a pas convergé vers un gagnant")
+    # else: 
+    #     print("La partie a convergé vers le gagnant :", res)
+
+    testGagnantNJeux(10, nbJoueurs, nbTourMax, matriceChosen, rng, regle)
+
 if __name__ == "__main__":
   main(sys.argv)

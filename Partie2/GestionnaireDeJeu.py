@@ -30,33 +30,27 @@ class GestionnaireDeJeu:
 
             self.nbBleu += colorP1 + colorP2
 
-            if self.log:
-                print("Nombre de bleus :", self.nbBleu)
-
-
     def start(self):
         nbJoueurs = len(self.joueurs)
         nbTours = self.nbtoursMax
-        while nbTours !=0:
+
+        for numTour in range(1, self.nbtoursMax + 1):
             nbTours -=1
             self.nbBleu = 0
 
             self.tour()
 
+            if self.log:
+                print("Tour", numTour, ":", self.nbBleu, "Bleu |", nbJoueurs - self.nbBleu, "Rouge")
+
             if self.nbBleu == 0 or self.nbBleu == nbJoueurs:
-                result = "Rouge l'emporte"
+                gagnant = "Rouge"
                 if self.nbBleu == nbJoueurs:
-                    result = "Bleu l'emporte"
+                    gagnant = "Bleu"
 
                 nbTourRequis = self.nbtoursMax - nbTours
-                print(result, "en", nbTourRequis)
-                return 1
-        
-        if self.log:
-            print("n'a pas fini en", self.nbtoursMax)
-            if nbJoueurs-self.nbBleu>self.nbBleu:
-                print("Rouge l'emporte par forfait")
-            else: 
-                print("Bleu l'emporte par forfait")
+                
+                return gagnant, nbTourRequis
+        return "Converge", self.nbtoursMax
             
 

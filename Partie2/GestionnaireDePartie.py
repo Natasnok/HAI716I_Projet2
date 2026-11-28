@@ -14,9 +14,6 @@ class GestionnaireDePartie:
 
         score = self.matriceScore[color1][color2]
 
-        if self.log:
-            print("Score =", score, "(",COLOR[color1],",",COLOR[color2],")")
-
         self.p1.updateMemory(color1, score)
         self.p2.updateMemory(color2, score)
 
