@@ -1,7 +1,8 @@
 class PlusForteRécompenseCumulée:
-    def __init__(self, rng):
+    def __init__(self, rng, pourcentTetu):
         self.name = "PlusForteRécompenseCumulée"
         self.rng = rng
+        self.tetu = bool(rng.random() < pourcentTetu) 
 
         self.totPointRouge = 0
         self.totPointBleu = 0
@@ -17,7 +18,10 @@ class PlusForteRécompenseCumulée:
         return self.color # égalité : on garde sa couleur
 
     def updateMemory(self, color, score):
-        point = 1 if score > 0 else -1
+        if self.tetu: # si le joueur est têtu, il ne change jamais de couleur
+            return
+
+        point = score if score > 0 else -1
         if color == 0: # rouge
             self.totPointRouge += point
         else: # bleu

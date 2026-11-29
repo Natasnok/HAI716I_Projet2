@@ -1,9 +1,9 @@
-# HAI716I - Projet 2 : THOMAS Lucas
+# HAI716I - Projet 2 - Partie1 : THOMAS Lucas
 
 ## Lancement
 
 ```bash
-python3 main.py True 0 0 123456
+python3 ./Partie1/main.py True 0 0 123456
 ```
 
 Les arguments sont, dans l’ordre:
@@ -14,7 +14,7 @@ Les arguments sont, dans l’ordre:
 
 ## Tournoi de base
 
-Dans "main.py", utiliser les cinq stratégies du cours:
+Dans "./Partie1/main.py", utiliser les cinq stratégies du cours:
 
 ```python
 joueurs = [p1, p2, p3, p4, p5]
@@ -23,12 +23,12 @@ joueurs = [p1, p2, p3, p4, p5]
 Puis lancer:
 
 ```bash
-python3 main.py True 0 0 123456
+python3 ./Partie1/main.py True 0 0 123456
 ```
 
 ## Tournoi avec les nouvelles stratégies
 
-Dans "main.py", decommenter les huit stratégies:
+Dans "./Partie1/main.py", decommenter les huit stratégies:
 
 ```python
 joueurs = [p1, p2, p3, p4, p5, p6, p7, p8]
@@ -37,7 +37,7 @@ joueurs = [p1, p2, p3, p4, p5, p6, p7, p8]
 Puis lancer:
 
 ```bash
-python3 main.py True 0 0 123456
+python3 ./Partie1/main.py True 0 0 123456
 ```
 
 ## Modifications du tournoi
@@ -47,11 +47,11 @@ Avec les huit stratégies:
 ### Chasse au cerf
 
 ```bash
-python3 main.py True 1 0 123456
+python3 ./Partie1/main.py True 1 0 123456
 ```
 
 ### Avec bruit de 5 %
 
 ```bash
-python3 main.py True 0 5 123456
+python3 ./Partie1/./Partie1/main.py True 0 5 123456
 ```
